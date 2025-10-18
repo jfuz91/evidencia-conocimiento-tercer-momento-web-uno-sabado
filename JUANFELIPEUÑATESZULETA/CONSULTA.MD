@@ -83,3 +83,24 @@ R/ Las Promesas permiten encadenar operaciones asíncronas de manera ordenada y 
 
 .finally(): Se ejecuta siempre, sin importar si la promesa se cumplió o falló
 Sirve para limpiar o realizar acciones finales (cerrar conexiones, mostrar mensajes, etc.).
+
+**5.1.** ¿Qué son las palabras clave **`async`** y **`await`**?
+
+R/ async: se coloca antes de una función para indicar que siempre devolverá una Promesa.
+   await: se usa dentro de una función async para esperar a que una Promesa se resuelva (sin usar .then()).
+
+   El Código es más limpio, con apariencia secuencial, Manejo simple con try...catch, Puedes usar if, for, while, etc., dentro de funciones async sin complicaciones.
+
+**5.2.** A menudo se dice que `async/await` es "azúcar sintáctico" sobre las Promesas. ¿Qué significa esta afirmación? 
+
+R/ No cambia cómo funcionan las Promesas, solo te permite escribirlas de forma más bonita y natural.
+
+**5.3.** Tomando como base el código de la pregunta 2.2. reescríto utilizando la sintaxis `async/await` y un bloque `try...catch`
+
+getUser(1, function(user) {
+  getPosts(user.id, function(posts) {
+    getComments(posts[0].id, function(comments) {
+      showData(user, posts, comments);
+    });
+  });
+});
