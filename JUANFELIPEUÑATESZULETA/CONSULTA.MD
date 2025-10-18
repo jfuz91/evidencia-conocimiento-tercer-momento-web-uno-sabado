@@ -60,3 +60,26 @@ Su propósito es indicar que la solicitud del cliente fue recibida, entendida y 
    **Codigos (400-499):** Representan errores del cliente. Significa que la solicitud enviada al servidor tiene un problema: algo está mal con los datos, la URL, la autenticación o el formato del pedido.
 
    **Codigos (500-599):** Indican que el servidor encontró un problema al procesar la solicitud, aunque el cliente sí la envió correctamente. El error no está en el navegador o en el cliente, sino en el servidor o en el código interno de la aplicación.
+   
+4.1.** ¿Qué es una **Promesa (`Promise`)** en JavaScript?
+
+R/ Una promesa es un objeto en JavaScript que representa una operación que aún no ha terminado, pero que lo hará en el futuro (ya sea con éxito o con error).Por ejemplo, cuando haces una petición a una API, no obtienes la respuesta de inmediato, el servidor necesita tiempo para responder. Mientras tanto, JavaScript sigue ejecutando otras cosas y la Promesa se resuelve cuando llega la respuesta.
+
+Sus estados son:
+
+pending (pendiente): Es el estado inicial. La operación aún no ha terminado, ni con éxito ni con error.
+
+fulfilled (cumplida): La operación se completó correctamente y la Promesa devuelve un valor (resultado).
+
+rejected (rechazada): La operación falló y la Promesa devuelve una razón o error.
+
+* **4.2.** ¿Cómo resuelven las promesas el problema del "Callback Hell"? 
+
+R/ Las Promesas permiten encadenar operaciones asíncronas de manera ordenada y legible, usando los métodos .then(), .catch() y .finally(). En lugar de anidar funciones dentro de funciones, puedes encadenar los pasos linealmente
+
+.then():  Se ejecuta cuando la promesa se cumple correctamente (fulfilled), permite acceder al resultado de la promesa y encadenar otras.
+
+.catch(): Se ejecuta cuando la promesa falla (rejected), Permite manejar errores sin necesidad de anidar try...catch.
+
+.finally(): Se ejecuta siempre, sin importar si la promesa se cumplió o falló
+Sirve para limpiar o realizar acciones finales (cerrar conexiones, mostrar mensajes, etc.).
