@@ -12,3 +12,23 @@ function infinito() {
 }
 
 infinito();
+
+**2.1.** ¿Qué es un **"callback"** en JavaScript?
+
+R/ Es una función que se pasa como argumento a otra función, y que se ejecuta después de que algo ocurra. Se utilizaban principalmente para manejar tareas que no se ejecutan de inmediato, es decir, tareas asíncronas. Es como si se hiciera un pedido en una pizzeria (alli se inicia la tarea), el pizzero sigue trabajando en otros pedidos y cuando tiene la pizza lista te llama, este seria el callback. Como js es de un solo hilo necesita de estos para que cuando realice una tarea que puede tardar el programa no se bloquee y pueda seguir trabajando.
+
+
+**2.2.** Investiga en internet sobre el término **"Callback Hell"** o **"Pyramid of Doom"**.
+
+R/
+getUser(1, function(user) {
+  getPosts(user.id, function(posts) {
+    getComments(posts[0].id, function(comments) {
+      showData(user, posts, comments);
+    });
+  });
+});
+
+Como se necesita el resultado de un callback para continuar con la siguiente tarea se vuelve dificil de leer y entender, cualquier pequeño cambio rompe todo el flujo, y como todo depende de todo se complica mucho el asunto.
+
+
