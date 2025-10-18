@@ -31,4 +31,32 @@ getUser(1, function(user) {
 
 Como se necesita el resultado de un callback para continuar con la siguiente tarea se vuelve dificil de leer y entender, cualquier pequeño cambio rompe todo el flujo, y como todo depende de todo se complica mucho el asunto.
 
+**3.1.** ¿Qué es una **API** ? 
 
+R/ (siglas de Application Programming Interface, o Interfaz de Programación de Aplicaciones)
+Permite que dos programas o sistemas diferentes se comuniquen entre sí. Es el mesero en un restaurante, el cliente pide algo de comer (orden en la app), este la lleva a la cocina (servidor) y luego se lleva la comida (respuesta).
+
+ **3.2.** ¿Qué es una **API REST**? 
+
+ R/ Una API REST organiza la comunicación entre cliente y servidor usando las reglas de la web (HTTP), identificando los recursos con URLs y gestionándolos con métodos estándar como GET, POST, PUT y DELETE.
+
+  **3.3.** ¿Qué es un **Endpoint**? 
+
+  R/ Es una dirección específica (URL) dentro de una API a la cual puedes hacer una petición para obtener, crear, actualizar o eliminar información. El endpoint es /api/character/2 representa el acceso al personaje con ID 2 dentro del recurso character. la API devuelve un objeto JSON con los datos del personaje.
+
+**3.4.** ¿Para qué sirve una herramienta como **Postman** o **Thunder Client**
+
+R/ Son herramientas para probar y trabajar con APIs. Permiten enviar peticiones HTTP (como GET, POST, PUT, DELETE) y ver las respuestas que devuelve el servidor, sin necesidad de programar código. Su funcion principal es probar, analizar y depurar los endpoints de una API.
+
+**3.5. Códigos de Estado HTTP:** 
+
+R/ **Codigos (100-199):** pertenecen a la categoría de respuestas informativas. Su propósito es indicar que la solicitud del cliente fue recibida correctamente, pero que el servidor aún está procesándola o necesita continuar con la comunicación antes de dar una respuesta final.
+
+   **Codigos (200-299):** Pertenecen a la categoría de respuestas exitosas.
+Su propósito es indicar que la solicitud del cliente fue recibida, entendida y procesada correctamente por el servidor.
+
+   **Codigos (300-399):** Indican que el cliente debe realizar una acción adicional para completar la solicitud. Generalmente, esto significa que el recurso solicitado se encuentra en otra ubicación, o que el servidor sugiere una nueva dirección para acceder a él.
+
+   **Codigos (400-499):** Representan errores del cliente. Significa que la solicitud enviada al servidor tiene un problema: algo está mal con los datos, la URL, la autenticación o el formato del pedido.
+
+   **Codigos (500-599):** Indican que el servidor encontró un problema al procesar la solicitud, aunque el cliente sí la envió correctamente. El error no está en el navegador o en el cliente, sino en el servidor o en el código interno de la aplicación.
